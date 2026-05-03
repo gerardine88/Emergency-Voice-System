@@ -1,9 +1,14 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import '../config.dart';
 
 class ApiService {
-  static const String baseUrl = "http://10.91.218.56:3000";
+  // 🔗 Base URL from config.dart
+  static final String baseUrl = Config.baseUrl;
 
+  // ===============================
+  // LOGIN
+  // ===============================
   static Future<Map<String, dynamic>?> login({
     required String email,
     required String password,
@@ -34,6 +39,9 @@ class ApiService {
     }
   }
 
+  // ===============================
+  // SEND REPORT
+  // ===============================
   static Future<bool> sendReport({
     required String audioPath,
     required double latitude,
@@ -55,7 +63,7 @@ class ApiService {
       request.fields["deviceModel"] = deviceModel;
       request.fields["simInfo"] = simInfo;
       request.fields["status"] = "pending";
-      request.fields["createdAt"] = DateTime.now().toIso8601String(); //
+      request.fields["createdAt"] = DateTime.now().toIso8601String();
 
       if (audioPath.isNotEmpty) {
         request.files.add(
@@ -76,6 +84,9 @@ class ApiService {
     }
   }
 
+  // ===============================
+  // GET ALL REPORTS
+  // ===============================
   static Future<List<Map<String, dynamic>>> getReports() async {
     try {
       final response = await http.get(Uri.parse("$baseUrl/reports"));
@@ -102,6 +113,9 @@ class ApiService {
     }
   }
 
+  // ===============================
+  // GET RESPONDERS
+  // ===============================
   static Future<List<Map<String, dynamic>>> getResponders() async {
     try {
       final response = await http.get(Uri.parse("$baseUrl/responders"));
@@ -128,6 +142,9 @@ class ApiService {
     }
   }
 
+  // ===============================
+  // ASSIGN RESPONDER
+  // ===============================
   static Future<bool> assignResponder({
     required String reportId,
     required String responderId,
@@ -149,6 +166,9 @@ class ApiService {
     }
   }
 
+  // ===============================
+  // GET REPORTS FOR RESPONDER
+  // ===============================
   static Future<List<Map<String, dynamic>>> getResponderReports({
     required String userId,
   }) async {
@@ -175,6 +195,9 @@ class ApiService {
     }
   }
 
+  // ===============================
+  // START RESPONDING
+  // ===============================
   static Future<bool> startResponding({required String reportId}) async {
     try {
       final response = await http.put(
@@ -191,6 +214,9 @@ class ApiService {
     }
   }
 
+  // ===============================
+  // MARK RESOLVED
+  // ===============================
   static Future<bool> markResolved({required String reportId}) async {
     try {
       final response = await http.put(

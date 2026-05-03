@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/api_service.dart';
 import '../widgets/audio_player_widget.dart';
+import '../config.dart';
 
 class DispatcherDashboard extends StatefulWidget {
   const DispatcherDashboard({super.key});
@@ -10,8 +11,8 @@ class DispatcherDashboard extends StatefulWidget {
 }
 
 class _DispatcherDashboardState extends State<DispatcherDashboard> {
-  static const String baseUrl = "http://10.91.218.56:3000";
-
+  // 🔗 Base URL from config.dart
+  static final String baseUrl = Config.baseUrl;
   List<Map<String, dynamic>> reports = [];
   bool loading = false;
 

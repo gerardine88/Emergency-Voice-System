@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/api_service.dart';
 import '../widgets/audio_player_widget.dart';
+import '../config.dart';
 
 class CitizenReportsScreen extends StatefulWidget {
   const CitizenReportsScreen({super.key});
@@ -12,8 +13,8 @@ class CitizenReportsScreen extends StatefulWidget {
 class _CitizenReportsScreenState extends State<CitizenReportsScreen> {
   List<Map<String, dynamic>> reports = [];
   bool isLoading = true;
-
-  static const String baseUrl = "http://10.91.218.56:3000";
+// 🔗 Base URL from config.dart
+  static final String baseUrl = Config.baseUrl;
 
   @override
   void initState() {

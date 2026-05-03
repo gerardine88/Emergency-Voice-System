@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'screens/home_screen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // 🔐 Load environment variables (.env)
+  await dotenv.load(fileName: ".env");
+
   runApp(const EmergencyVoiceApp());
 }
 
@@ -13,9 +19,7 @@ class EmergencyVoiceApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Emergency Voice System',
-      theme: ThemeData(
-        primarySwatch: Colors.red,
-      ),
+      theme: ThemeData(primarySwatch: Colors.red),
       home: const HomeScreen(),
     );
   }
